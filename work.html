@@ -1,178 +1,334 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Concept work: Pontis Services</title>
-  <meta name="description" content="Concept website designs by Pontis Services for a med spa, a bakery, a real estate brokerage, and a remodeling company. Fictional businesses, real design standard.">
-  <meta name="theme-color" content="#f5efe3">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .work-hero { padding-block: var(--s-8) var(--s-7); border-bottom: 1px solid var(--rule-strong); }
-    .work-hero .section-title { font-size: var(--step-hero); line-height: 0.98; max-width: 10em; }
-    .concept-list { list-style: none; margin: 0; padding: 0; }
-    .concept { padding-block: var(--s-8); border-bottom: 1px solid var(--rule-strong); }
-    .concept-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3) var(--s-5); margin-bottom: var(--s-5); }
-    .concept-name { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1.02; letter-spacing: -0.03em; }
-    .concept-tag { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-    .concept-frame { border: 1px solid var(--rule-strong); background: var(--surface); padding: var(--s-2); }
-    .concept-frame a { display: block; }
-    .concept-frame img { width: 100%; height: auto; }
-    .concept-body { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
-    .concept-text { color: var(--muted); max-width: 38em; font-size: var(--step-1); line-height: 1.5; }
-    .concept-meta { font-size: var(--step--1); color: var(--muted); border-top: 1px solid var(--rule); padding-top: var(--s-3); }
-    @media (min-width: 880px) {
-      .concept-body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-7); align-items: start; }
-      .concept:nth-child(even) .concept-frame { margin-left: 12%; }
-      .concept:nth-child(odd) .concept-frame { margin-right: 12%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work · Pontis Services</title>
+<meta name="description" content="Pontis Services is a web design studio for local businesses. Custom websites that get you found, built around how your customers actually book, call, and buy.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#FAFAF7;
+    --ink:#161614;
+    --muted:#76746C;
+    --line:#E2E0D8;
+    --accent:#C8102E;
+    --pad:clamp(20px,4vw,56px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ink);color:var(--bone)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:auto}
+
+  .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .label .tick{color:var(--accent)}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(250,250,247,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:18px var(--pad);
+  }
+  .wordmark{font-size:15px;font-weight:600;letter-spacing:.02em}
+  .wordmark span{color:var(--muted);font-weight:400}
+  nav{display:flex;gap:clamp(18px,3vw,40px)}
+  nav a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    padding-bottom:2px;border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  nav a:hover{border-bottom-color:var(--ink)}
+  nav a sup{color:var(--accent);font-size:9px;margin-right:5px}
+
+  main{padding:0 var(--pad)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:clamp(150px,20vh,220px) 0 clamp(70px,10vh,120px)}
+  .hero-meta{
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    padding-bottom:28px;border-bottom:1px solid var(--line);
+    margin-bottom:clamp(48px,7vh,80px);
+  }
+  h1{
+    font-size:clamp(44px,7.2vw,108px);
+    font-weight:500;
+    line-height:1.02;
+    letter-spacing:-.028em;
+    max-width:12ch;
+  }
+  h1 .quiet{color:var(--muted)}
+  .hero-row{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+    margin-top:clamp(48px,7vh,80px);align-items:start;
+  }
+  .hero-lede{
+    grid-column:7 / 11;
+    font-size:clamp(16px,1.35vw,19px);
+    line-height:1.65;color:#3A3A36;max-width:44ch;
+  }
+  .hero-cta{grid-column:11 / 13;justify-self:end;text-align:right}
+  .btn{
+    display:inline-block;
+    background:var(--ink);color:var(--bone);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    padding:16px 26px;border-radius:2px;
+    transition:background .2s ease,transform .15s ease;
+  }
+  .btn:hover{background:#33332F}
+  .btn:active{transform:scale(.98)}
+  .hero-note{margin-top:14px}
+
+  /* ---------- Sections ---------- */
+  section{padding:clamp(80px,12vh,140px) 0;border-top:1px solid var(--line)}
+  .section-head{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+    margin-bottom:clamp(48px,7vh,80px);align-items:baseline;
+  }
+  .section-index{grid-column:1 / 3}
+  h2{
+    grid-column:3 / 10;
+    font-size:clamp(30px,3.6vw,52px);
+    font-weight:500;letter-spacing:-.024em;line-height:1.08;
+  }
+  .section-aside{grid-column:10 / 13;color:var(--muted);font-size:14px;line-height:1.6;max-width:32ch;justify-self:end}
+
+  /* ---------- Work plates ---------- */
+  .plates{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px);row-gap:clamp(56px,8vh,96px)}
+  .plate{display:block}
+  .plate figure{overflow:hidden;background:#EFEDE6}
+  .plate img{
+    aspect-ratio:8/5;object-fit:cover;object-position:top;
+    filter:saturate(.88);
+    transition:transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .plate:hover img{transform:scale(1.025)}
+  .plate-caption{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding-top:16px;margin-top:16px;border-top:1px solid var(--line);
+  }
+  .plate-name{font-size:17px;font-weight:500;letter-spacing:-.01em}
+  .plate-name .no{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--accent);margin-right:12px;letter-spacing:.1em;
+  }
+  .plate-meta{text-align:right;white-space:nowrap}
+  .plate-desc{color:var(--muted);font-size:14px;line-height:1.6;max-width:46ch;margin-top:6px}
+  .work-note{
+    margin-top:clamp(56px,8vh,88px);padding-top:20px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .work-note p{color:var(--muted);font-size:14px;max-width:58ch}
+
+  /* ---------- Services table ---------- */
+  .rows{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+    padding:clamp(28px,4vh,40px) 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .row-no{grid-column:1 / 3}
+  .row-title{grid-column:3 / 7;font-size:clamp(20px,2vw,27px);font-weight:500;letter-spacing:-.018em;line-height:1.15}
+  .row-body{grid-column:7 / 12;color:#3A3A36;font-size:15px;line-height:1.65;max-width:52ch}
+
+  /* ---------- Process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,48px)}
+  .step{border-top:1px solid var(--ink);padding-top:20px}
+  .step-no{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
+    color:var(--accent);display:block;margin-bottom:clamp(40px,6vh,72px);
+  }
+  .step h3{font-size:19px;font-weight:500;letter-spacing:-.015em;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:14px;line-height:1.65}
+
+  /* ---------- Contact ---------- */
+  .contact{padding-bottom:clamp(90px,13vh,150px)}
+  .contact h2{grid-column:3 / 13;max-width:16ch}
+  .contact-mail{
+    display:inline-block;margin-top:clamp(40px,6vh,64px);
+    font-size:clamp(22px,3.4vw,44px);font-weight:500;letter-spacing:-.02em;
+    border-bottom:1px solid var(--ink);padding-bottom:6px;
+    transition:color .2s ease,border-color .2s ease;
+    word-break:break-all;
+  }
+  .contact-mail:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .contact-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .contact-body{grid-column:3 / 13}
+  .contact-sub{color:var(--muted);font-size:15px;max-width:52ch;margin-top:28px;line-height:1.65}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px var(--pad) 36px;
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:820px){
+    nav a sup{display:none}
+    .hero{padding-top:130px}
+    .hero-row{display:block}
+    .hero-lede{max-width:none}
+    .hero-cta{margin-top:36px;text-align:left;justify-self:start}
+    .section-head{display:block}
+    .section-index{margin-bottom:18px}
+    .section-aside{margin-top:18px;max-width:none}
+    .plates{grid-template-columns:1fr}
+    .row{display:block}
+    .row-no{margin-bottom:12px}
+    .row-body{margin-top:10px}
+    .steps{grid-template-columns:1fr 1fr;row-gap:48px}
+    .step-no{margin-bottom:32px}
+    .contact-grid{display:block}
+  }
+  @media (max-width:480px){
+    .steps{grid-template-columns:1fr}
+    nav{gap:16px}
+    .wordmark span{display:none}
+  }
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Pontis Services, home">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <path d="M6 30A18 18 0 0 1 42 30H35A11 11 0 0 0 13 30Z" fill="#b8321a"/>
-          <rect x="2" y="30" width="44" height="3" fill="#1c1713"/>
-          <path d="M13 36A11 11 0 0 0 35 36" fill="none" stroke="#1c1713" stroke-width="1.5"/>
-          <path d="M19 36A5 5 0 0 0 29 36" fill="none" stroke="#1c1713" stroke-width="1.5"/>
-        </svg>
-        <span class="brand-name">Pontis</span>
-      </a>
-      <nav class="primary-nav" aria-label="Primary">
-        <a href="work.html" aria-current="page">Work</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#process">Process</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <a class="btn btn-ghost btn-sm" href="mailto:pontis.services@gmail.com">Get in touch</a>
+<header>
+  <div class="header-inner">
+    <a class="wordmark" href="index.html">Pontis <span>Services</span></a>
+    <nav>
+      <a href="work.html"><sup>01</sup>Work</a>
+      <a href="index.html#services"><sup>02</sup>Services</a>
+      <a href="index.html#process"><sup>03</sup>Process</a>
+      <a href="mailto:pontis.services@gmail.com"><sup>04</sup>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-meta reveal">
+      <span class="label"><span class="tick">●</span>&nbsp; Selected work</span>
+      <span class="label">Concept studies</span>
+      <span class="label">Pontis Services</span>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="work-hero">
-      <div class="wrap">
-        <p class="eyebrow">Portfolio</p>
-        <h1 class="section-title">Concept work.</h1>
-        <p class="section-sub">Four complete website concepts, designed and built to the standard we deliver for clients. The businesses are fictional. The design work is real. Click any concept to explore the live site.</p>
-      </div>
-    </section>
-
-    <section aria-label="Concept projects">
-      <div class="wrap">
-        <ol class="concept-list">
-          <li class="concept">
-            <div class="concept-head">
-              <span class="row-num" aria-hidden="true">01</span>
-              <h2 class="concept-name">Lumière Skin Studio</h2>
-              <span class="concept-tag">Concept: Med spa</span>
-            </div>
-            <figure class="concept-frame" style="margin:0">
-              <a href="https://pontis-concept-lumiere-medspa.pages.dev/"><img src="assets/concept-lumiere-medspa.jpg" alt="Homepage concept for Lumière Skin Studio, a fictional med spa" width="1200" height="750" loading="lazy" decoding="async"></a>
-            </figure>
-            <div class="concept-body">
-              <p class="concept-text">A Swiss-minimal site for a Scottsdale med spa. Eight treatments as a numbered price index with times and prices printed up front, hairline rules, and almost no decoration. The restraint is the pitch.</p>
-              <div>
-                <a class="link-arrow" href="https://pontis-concept-lumiere-medspa.pages.dev/">View live concept</a>
-                <p class="concept-meta">Fictional business, created for portfolio purposes. Booking, treatments, and FAQ included.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="concept">
-            <div class="concept-head">
-              <span class="row-num" aria-hidden="true">02</span>
-              <h2 class="concept-name">Ember &amp; Oak</h2>
-              <span class="concept-tag">Concept: Bakery and cafe</span>
-            </div>
-            <figure class="concept-frame" style="margin:0">
-              <a href="https://pontis-concept-ember-oak-bakery.pages.dev/"><img src="assets/concept-ember-oak.jpg" alt="Homepage concept for Ember and Oak, a fictional artisan bakery" width="1200" height="750" loading="lazy" decoding="async"></a>
-            </figure>
-            <div class="concept-body">
-              <p class="concept-text">A loud market-poster site for a Portland bakery. Oversized type, a scrolling ticker, a chalkboard bake board that changes by weekday, and a menu board with prices you can read from the sidewalk.</p>
-              <div>
-                <a class="link-arrow" href="https://pontis-concept-ember-oak-bakery.pages.dev/">View live concept</a>
-                <p class="concept-meta">Fictional business, created for portfolio purposes. Daily board, menu, and wholesale sections included.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="concept">
-            <div class="concept-head">
-              <span class="row-num" aria-hidden="true">03</span>
-              <h2 class="concept-name">Hartwell Realty Group</h2>
-              <span class="concept-tag">Concept: Real estate</span>
-            </div>
-            <figure class="concept-frame" style="margin:0">
-              <a href="https://pontis-concept-hartwell-realty.pages.dev/"><img src="assets/concept-hartwell.jpg" alt="Homepage concept for Hartwell Realty Group, a fictional Austin brokerage" width="1200" height="750" loading="lazy" decoding="async"></a>
-            </figure>
-            <div class="concept-body">
-              <p class="concept-text">A dark, cinematic site for a boutique Austin brokerage. Full-bleed dusk photography, listings as a horizontal scroll of tall image panels, and a neighborhood index with a live image preview.</p>
-              <div>
-                <a class="link-arrow" href="https://pontis-concept-hartwell-realty.pages.dev/">View live concept</a>
-                <p class="concept-meta">Fictional business and concept listings, created for portfolio purposes. Not MLS data.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="concept">
-            <div class="concept-head">
-              <span class="row-num" aria-hidden="true">04</span>
-              <h2 class="concept-name">Northpeak Home Co.</h2>
-              <span class="concept-tag">Concept: Remodeling</span>
-            </div>
-            <figure class="concept-frame" style="margin:0">
-              <a href="https://pontis-concept-northpeak-home.pages.dev/"><img src="assets/concept-northpeak.jpg" alt="Homepage concept for Northpeak Home Co., a fictional Denver remodeling company" width="1200" height="750" loading="lazy" decoding="async"></a>
-            </figure>
-            <div class="concept-body">
-              <p class="concept-text">A blueprint spec-sheet site for a Denver remodeling company. Grid lines, mono type, services as a priced spec table, projects as labeled figure plates, and the estimate form styled as a work order.</p>
-              <div>
-                <a class="link-arrow" href="https://pontis-concept-northpeak-home.pages.dev/">View live concept</a>
-                <p class="concept-meta">Fictional business and concept projects, created for portfolio purposes.</p>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section on-ink contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 class="section-title contact-title" id="contact-title">Want one like these for your business?</h2>
-        <p class="contact-copy">Every project starts with a free concept design for your business. Email us a few lines about what you do.</p>
-        <a class="btn btn-primary btn-lg" href="mailto:pontis.services@gmail.com">pontis.services@gmail.com</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <a class="footer-brand" href="index.html" aria-label="Pontis Services, home">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <path d="M6 30A18 18 0 0 1 42 30H35A11 11 0 0 0 13 30Z" fill="#b8321a"/>
-          <rect x="2" y="30" width="44" height="3" fill="#1c1713"/>
-          <path d="M13 36A11 11 0 0 0 35 36" fill="none" stroke="#1c1713" stroke-width="1.5"/>
-          <path d="M19 36A5 5 0 0 0 29 36" fill="none" stroke="#1c1713" stroke-width="1.5"/>
-        </svg>
-        <span class="brand-name">Pontis</span>
-      </a>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="mailto:pontis.services@gmail.com">pontis.services@gmail.com</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 Pontis Services</p>
+    <h1 class="reveal">Work, <span class="quiet">in full.</span></h1>
+  </div>
+  <!-- Work -->
+  <section id="work">
+    <div class="section-head reveal">
+      <span class="label section-index"><span class="tick">01</span> · Work</span>
+      <h2>Concept studies, built to a finished standard.</h2>
+      <p class="section-aside">Four complete websites, each designed for a different kind of local business. Open any of them.</p>
     </div>
-  </footer>
 
-  <script src="main.js" defer></script>
+    <div class="plates">
+      <a class="plate reveal" href="https://pontis-concept-hartwell-realty.pages.dev/" target="_blank" rel="noopener">
+        <figure><img src="assets/concept-hartwell.jpg" alt="Hartwell Realty Group concept website, homepage"></figure>
+        <div class="plate-caption">
+          <span class="plate-name"><span class="no">01</span>Hartwell Realty Group</span>
+          <span class="label plate-meta">Real estate · Concept</span>
+        </div>
+        <p class="plate-desc">Listings, neighborhoods, and a valuation request flow, organized so a seller can act in one visit.</p>
+      </a>
+
+      <a class="plate reveal" href="https://pontis-concept-lumiere-medspa.pages.dev/" target="_blank" rel="noopener">
+        <figure><img src="assets/concept-lumiere-medspa.jpg" alt="Lumiere Skin Studio concept website, homepage"></figure>
+        <div class="plate-caption">
+          <span class="plate-name"><span class="no">02</span>Lumiere Skin Studio</span>
+          <span class="label plate-meta">Med spa · Concept</span>
+        </div>
+        <p class="plate-desc">Treatments presented with plain pricing cues and a booking path that never asks twice.</p>
+      </a>
+
+      <a class="plate reveal" href="https://pontis-concept-ember-oak-bakery.pages.dev/" target="_blank" rel="noopener">
+        <figure><img src="assets/concept-ember-oak.jpg" alt="Ember and Oak concept website, homepage"></figure>
+        <div class="plate-caption">
+          <span class="plate-name"><span class="no">03</span>Ember &amp; Oak</span>
+          <span class="label plate-meta">Bakery · Concept</span>
+        </div>
+        <p class="plate-desc">A menu, hours, and custom cake orders on one page a regular can read at a glance.</p>
+      </a>
+
+      <a class="plate reveal" href="https://pontis-concept-northpeak-home.pages.dev/" target="_blank" rel="noopener">
+        <figure><img src="assets/concept-northpeak.jpg" alt="Northpeak Home Co. concept website, homepage"></figure>
+        <div class="plate-caption">
+          <span class="plate-name"><span class="no">04</span>Northpeak Home Co.</span>
+          <span class="label plate-meta">Home services · Concept</span>
+        </div>
+        <p class="plate-desc">Services, service area, and a quote request form built for homeowners comparing three tabs at once.</p>
+      </a>
+    </div>
+
+    <div class="work-note reveal">
+      <span class="label">A note on the work above</span>
+      <p>These are concept sites. The businesses are fictional; the design and build work is real, and finished to the same standard as a client launch. Your site starts from your business, not from one of these.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="section-head reveal">
+      <span class="label section-index"><span class="tick">04</span> · Contact</span>
+      <h2>Tell us about your business.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-body reveal">
+        <a class="contact-mail" href="mailto:pontis.services@gmail.com">pontis.services@gmail.com</a>
+        <p class="contact-sub">One email is enough to start. Tell us what you do, where you are, and what your current website is not doing for you. We reply within two business days with next steps.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="label">© 2026 Pontis Services</span>
+  <span class="label">Web design studio for local businesses</span>
+  <a class="label" href="index.html">Back to top ↑</a>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // Safety: never leave content hidden if observation misses an element.
+  setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 1.5) el.classList.add('in');
+  }), 2500);
+</script>
 </body>
 </html>
